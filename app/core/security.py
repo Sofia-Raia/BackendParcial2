@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
-from jose import JWTError, jwt
+import jwt
+from jwt.exceptions import InvalidTokenError, ExpiredSignatureError
 from passlib.context import CryptContext
 from app.core.config import settings
 
@@ -68,6 +69,6 @@ def decode_access_token(token: str) -> dict | None:
             
         return payload
         
-    except JWTError:
+    except (InvalidTokenError, ExpiredSignatureError):
         # Si la firma fue manipulada, expiró o el formato está roto, es inválido
         return None
